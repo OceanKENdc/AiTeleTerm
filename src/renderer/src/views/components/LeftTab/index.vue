@@ -106,38 +106,13 @@
 
     <div class="bottom-menu">
       <a-tooltip
-        v-for="i in menuTabsData.slice(-2)"
+        v-for="i in menuTabsData.slice(-2).filter(item => item.key !== 'user')"
         :key="i.key"
         :title="$t(i.nameKey)"
         :mouse-enter-delay="1"
       >
-        <!-- [Teleterm customization] Hide user menu -->
-        <div v-if="false && i.key === 'user'">
-          <p
-            class="setting_menu user-menu-trigger"
-            :class="{ active: activeKey === i.key, 'has-avatar': showUserAvatar }"
-            @click="showUserMenu = !showUserMenu"
-          >
-            <img
-              v-if="showUserAvatar"
-              class="user-avatar-icon"
-              :src="userStore.userInfo.avatar"
-              referrerpolicy="no-referrer"
-              alt=""
-            />
-            <img
-              v-else
-              :src="i.icon"
-              alt=""
-            />
-            <span
-              v-if="isVipUser"
-              class="vip-flag"
-              >VIP</span
-            >
-          </p>
-        </div>
-        <div v-else-if="i.key === 'setting'">
+        <!-- [Teleterm customization] Hide user menu — filtered out above -->
+        <div v-if="i.key === 'setting'">
           <p
             class="setting_menu"
             :class="{ active: activeKey === i.key }"

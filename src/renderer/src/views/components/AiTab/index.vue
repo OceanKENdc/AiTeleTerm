@@ -71,20 +71,29 @@
             />
           </div>
           <template v-if="!hasAvailableModels">
-            <div class="ai-login-prompt">
+            <!-- [Teleterm customization] Hide login prompt in guest mode -->
+            <div v-if="!isSkippedLogin" class="ai-login-prompt">
               <p>{{ $t('user.noAvailableModelMessage') }}</p>
               <p class="ai-prompt-description">
-                {{ isSkippedLogin ? $t('user.noAvailableModelDescription') : $t('user.noAvailableModelDescriptionLoggedIn') }}
+                {{ $t('user.noAvailableModelDescriptionLoggedIn') }}
               </p>
               <div class="ai-prompt-buttons">
                 <a-button
-                  v-if="isSkippedLogin"
                   type="primary"
-                  class="login-button"
-                  @click="goToLogin"
+                  class="configure-model-button"
+                  data-onboarding-id="ai-model-settings-button"
+                  @click="goToModelSettings"
                 >
-                  {{ $t('common.login') }}
+                  {{ $t('user.configureModel') }}
                 </a-button>
+              </div>
+            </div>
+            <div v-else class="ai-login-prompt">
+              <p>{{ $t('user.noAvailableModelMessage') }}</p>
+              <p class="ai-prompt-description">
+                {{ $t('user.configureModel') }}
+              </p>
+              <div class="ai-prompt-buttons">
                 <a-button
                   type="primary"
                   class="configure-model-button"
