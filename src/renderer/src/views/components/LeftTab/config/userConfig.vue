@@ -68,20 +68,6 @@
           </template>
           <Model />
         </a-tab-pane>
-        <!-- [Teleterm customization] Hide billing tab -->
-        <a-tab-pane
-          v-if="false"
-          key="4"
-          type="card"
-        >
-          <template #tab>
-            <span class="settings-tab-label">
-              <CreditCardFilled class="settings-tab-icon" />
-              <span>{{ $t('user.billing') }}</span>
-            </span>
-          </template>
-          <Billing />
-        </a-tab-pane>
         <a-tab-pane
           key="5"
           type="card"
@@ -145,20 +131,6 @@
           </template>
           <Shortcuts />
         </a-tab-pane>
-        <!-- [Teleterm customization] Hide trusted devices tab -->
-        <a-tab-pane
-          v-if="false"
-          key="13"
-          type="card"
-        >
-          <template #tab>
-            <span class="settings-tab-label">
-              <MobileFilled class="settings-tab-icon" />
-              <span>{{ $t('user.trustedDevices') }}</span>
-            </span>
-          </template>
-          <TrustedDevices :is-active="activeKey === '13'" />
-        </a-tab-pane>
         <a-tab-pane
           key="10"
           type="card"
@@ -207,11 +179,9 @@ import General from '@/views/components/LeftTab/setting/general.vue'
 import Terminal from '@/views/components/LeftTab/setting/terminal.vue'
 import Extensions from '@/views/components/LeftTab/setting/extensions.vue'
 import AI from '@/views/components/LeftTab/setting/ai.vue'
-import Billing from '@/views/components/LeftTab/setting/billing.vue'
 import Model from '@/views/components/LeftTab/setting/model.vue'
 import Shortcuts from '@/views/components/LeftTab/setting/shortcuts.vue'
 import Privacy from '@/views/components/LeftTab/setting/privacy.vue'
-import TrustedDevices from '@/views/components/LeftTab/setting/trustedDevices.vue'
 import Rules from '@/views/components/LeftTab/setting/rules.vue'
 import About from '@/views/components/LeftTab/setting/about.vue'
 import Mcp from '@/views/components/LeftTab/setting/mcp.vue'
@@ -221,12 +191,10 @@ import {
   AppstoreFilled,
   BookFilled,
   CodeFilled,
-  CreditCardFilled,
   CodeSandboxSquareFilled,
   ExportOutlined,
   InfoCircleFilled,
   LockFilled,
-  MobileFilled,
   ControlFilled,
   SafetyCertificateFilled,
   SettingFilled,
@@ -237,17 +205,6 @@ import eventBus from '@/utils/eventBus'
 import { getDocsBaseUrl } from '@/utils/edition'
 
 const activeKey = ref('0')
-
-// [Teleterm] deployStatus kept for future use
-const parseDeployStatus = (raw: unknown): number => {
-  if (typeof raw !== 'string') return 0
-  const normalized = raw.trim()
-  if (!normalized) return 0
-  const parsed = Number(normalized)
-  if (!Number.isFinite(parsed)) return 0
-  return parsed
-}
-const deployStatus = parseDeployStatus(import.meta.env.RENDERER_DEPLOY_STATUS) // eslint-disable-line @typescript-eslint/no-unused-vars
 
 const switchToTerminalTab = () => {
   activeKey.value = '1'
