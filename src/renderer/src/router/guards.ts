@@ -56,6 +56,7 @@ export const beforeEach = async (to, _from, next) => {
 
   const token = localStorage.getItem('ctm-token')
   const isSkippedLogin = localStorage.getItem('login-skipped') === 'true'
+  const dbInitFailed = localStorage.getItem('db-init-failed') === 'true'
 
   if (to.path === '/login') {
     finish('/')
@@ -63,6 +64,13 @@ export const beforeEach = async (to, _from, next) => {
   }
 
   if (isSkippedLogin && token === 'guest_token') {
+    // Skip DB init if it already failed — prevent infinite redirect loop
+    if (dbInitFailed) {
+      scheduleAiModelWarmup()
+      finish()
+      return
+    }
+
     try {
       const api = window.api as any
       mark('chaterm/renderer/willInitUserDatabase')
@@ -71,16 +79,19 @@ export const beforeEach = async (to, _from, next) => {
       logger.info('Database initialization result', { success: dbResult.success })
 
       if (dbResult.success) {
+        localStorage.removeItem('db-init-failed')
         scheduleAiModelWarmup()
         finish()
       } else {
         logger.error('Database initialization failed')
-        finish('/')
+        localStorage.setItem('db-init-failed', 'true')
+        finish()
       }
     } catch (error) {
       mark('chaterm/renderer/didFailInitUserDatabase')
       logger.error('Database initialization failed', { error: error })
-      finish('/')
+      localStorage.setItem('db-init-failed', 'true')
+      finish()
     }
     return
   }

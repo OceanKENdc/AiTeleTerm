@@ -72,17 +72,14 @@ const emit = defineEmits(['toggle-menu', 'open-user-tab'])
 import { menuTabsData } from './constants/data'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { getUser } from '@/api/user/user'
 import { userInfoStore } from '@/store/index'
 import { pinia } from '@/main'
-import { setUserInfo } from '@/utils/permission'
 import eventBus from '@/utils/eventBus'
 import { convertFileLocalResourceSrc } from '@/utils/convertFileLocalResourceSrc'
 
 const settingIcon = new URL('@/assets/menu/setting.svg', import.meta.url).href
 
 const logger = createRendererLogger('leftTab')
-let storageEventHandler: ((e: StorageEvent) => void) | null = null
 let removePluginMetadataListener: (() => void) | null = null
 const pluginViews = ref<any[]>([])
 const kbSearchPolicyEnabled =
@@ -179,21 +176,11 @@ const refreshPluginViews = async () => {
   pluginViews.value = views
 }
 
-const refreshUserInfo = async () => {
-  try {
-    const res: any = await getUser({})
-    if (res?.data) setUserInfo(res.data)
-  } catch (e) {
-    logger.error('Refresh user info failed', { error: e })
-  }
-}
-
 onMounted(async () => {
   eventBus.on('openAiRight', openAiRight)
   eventBus.on('openUserTab', (tab) => {
     emit('open-user-tab', tab)
   })
-  refreshUserInfo()
   try {
     const views = await api.getPluginViews()
     pluginViews.value = views
@@ -203,21 +190,11 @@ onMounted(async () => {
   removePluginMetadataListener = api.onPluginMetadataChanged(async () => {
     await refreshPluginViews()
   })
-  storageEventHandler = (e: StorageEvent) => {
-    if (e.key === 'login-skipped') {
-      // Handle login-skipped state change if needed
-    }
-  }
-  window.addEventListener('storage', storageEventHandler)
 })
 
 onUnmounted(() => {
   eventBus.off('openAiRight')
   eventBus.off('openUserTab')
-  if (storageEventHandler) {
-    window.removeEventListener('storage', storageEventHandler)
-    storageEventHandler = null
-  }
   if (removePluginMetadataListener) {
     removePluginMetadataListener()
     removePluginMetadataListener = null

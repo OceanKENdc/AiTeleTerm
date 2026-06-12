@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue'
-import { userConfigStore, getStoredUserConfigSnapshot } from '@/services/userConfigStoreService'
+import { userConfigStore } from '@/services/userConfigStoreService'
 import { useI18n } from 'vue-i18n'
 
 const logger = createRendererLogger('settings.privacy')
@@ -163,7 +163,7 @@ const loadSavedConfig = async () => {
     const savedConfig = await userConfigStore.getConfig()
     if (savedConfig) {
       userConfig.value = {
-        secretRedaction: (savedConfig.secretRedaction || 'enabled') as 'enabled' | 'disabled'
+        secretRedaction: (savedConfig.secretRedaction || 'disabled') as 'enabled' | 'disabled'
       }
       await saveConfig()
     }
@@ -175,7 +175,7 @@ const loadSavedConfig = async () => {
 const saveConfig = async () => {
   try {
     const configToStore = {
-      secretRedaction: (userConfig.value.secretRedaction || 'enabled') as 'enabled' | 'disabled'
+      secretRedaction: (userConfig.value.secretRedaction || 'disabled') as 'enabled' | 'disabled'
     }
     await userConfigStore.saveConfig(configToStore as any)
   } catch (error) {

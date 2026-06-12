@@ -45,8 +45,14 @@ const handleTokenExpired = async () => {
     return
   }
 
+  // [Teleterm] In guest mode, token expiry is irrelevant — ignore
+  const isSkippedLogin = localStorage.getItem('login-skipped') === 'true'
+  if (isSkippedLogin) {
+    return
+  }
+
   isHandlingTokenExpired = true
-  logger.warn('Received token-expired notification, stopping sync and redirecting to login')
+  logger.warn('Received token-expired notification, stopping sync and redirecting')
   try {
     try {
       await dataSyncService.disableDataSync()
@@ -55,7 +61,7 @@ const handleTokenExpired = async () => {
     }
     dataSyncService.reset()
     removeToken()
-    await router.replace('/login')
+    await router.replace('/')
   } finally {
     isHandlingTokenExpired = false
   }
