@@ -1,7 +1,7 @@
 import axios from 'axios'
 import config from '@/config'
-import { getUserInfo, removeToken } from '@/utils/permission'
-import { dataSyncService } from '@/services/dataSyncService'
+import { getUserInfo, removeToken } from '@/utils/permission' // [Teleterm] removeToken kept for future use
+import { dataSyncService } from '@/services/dataSyncService' // [Teleterm] kept for future use
 import { mark, reportMarksToMainAsync } from '@/utils/perf'
 
 const logger = createRendererLogger('router')
@@ -47,6 +47,7 @@ function scheduleAiModelWarmup(): void {
   window.setTimeout(runWarmup, 1_500)
 }
 
+// [Teleterm] verifyTokenWithServer kept for future use — eslint-disable-next-line
 async function verifyTokenWithServer(): Promise<'ok' | 'unauthorized' | 'network_error'> {
   try {
     await authCheckRequest.get('/user/info')
@@ -59,6 +60,13 @@ async function verifyTokenWithServer(): Promise<'ok' | 'unauthorized' | 'network
 
 export const beforeEach = async (to, _from, next) => {
   mark('chaterm/renderer/willRouteAuth')
+
+  // [Teleterm customization] Force guest login mode — skip authentication
+  if (localStorage.getItem('login-skipped') !== 'true') {
+    localStorage.setItem('login-skipped', 'true')
+    localStorage.setItem('ctm-token', 'guest_token')
+  }
+
   function finish(location?: any): void {
     mark('chaterm/renderer/didRouteAuth')
     void reportMarksToMainAsync()
@@ -103,7 +111,7 @@ export const beforeEach = async (to, _from, next) => {
         localStorage.removeItem('ctm-token')
         localStorage.removeItem('jms-token')
         localStorage.removeItem('userInfo')
-        finish('/login')
+        finish('/')
       }
     } catch (error) {
       mark('chaterm/renderer/didFailInitUserDatabase')
@@ -112,7 +120,7 @@ export const beforeEach = async (to, _from, next) => {
       localStorage.removeItem('ctm-token')
       localStorage.removeItem('jms-token')
       localStorage.removeItem('userInfo')
-      finish('/login')
+      finish('/')
     }
     return
   }
@@ -127,38 +135,37 @@ export const beforeEach = async (to, _from, next) => {
         mark('chaterm/renderer/didInitUserDatabase')
 
         if (dbResult.success) {
-          // Verify token against server before starting sync services.
-          // Only redirect on explicit 401; network errors are ignored to allow offline use.
-          mark('chaterm/renderer/willVerifyToken')
-          const tokenStatus = await verifyTokenWithServer()
-          mark('chaterm/renderer/didVerifyToken')
-          if (tokenStatus === 'unauthorized') {
-            logger.warn('Token expired on startup, redirecting to login')
-            await dataSyncService.disableDataSync().catch((error) => {
-              logger.error('Failed to disable data sync after token expiry', { error })
-            })
-            dataSyncService.reset()
-            removeToken()
-            finish('/login')
-            return
-          }
+          // [Teleterm customization] Skip remote token verification — no auth server
+          // mark('chaterm/renderer/willVerifyToken')
+          // const tokenStatus = await verifyTokenWithServer()
+          // mark('chaterm/renderer/didVerifyToken')
+          // if (tokenStatus === 'unauthorized') {
+          //   logger.warn('Token expired on startup, redirecting to login')
+          //   await dataSyncService.disableDataSync().catch((error) => {
+          //     logger.error('Failed to disable data sync after token expiry', { error })
+          //   })
+          //   dataSyncService.reset()
+          //   removeToken()
+          //   finish('/')
+          //   return
+          // }
 
           // After database initialization succeeds, asynchronously initialize data sync service (non-blocking UI display)
-          mark('chaterm/renderer/willScheduleDataSync')
-          dataSyncService.initialize().catch((error) => {
-            logger.error('Data sync service initialization failed', { error: error })
-          })
-          mark('chaterm/renderer/didScheduleDataSync')
-          if (tokenStatus === 'ok') {
-            scheduleAiModelWarmup()
-          }
+          // [Teleterm customization] Skip data sync initialization
+          // mark('chaterm/renderer/willScheduleDataSync')
+          // dataSyncService.initialize().catch((error) => {
+          //   logger.error('Data sync service initialization failed', { error: error })
+          // })
+          // mark('chaterm/renderer/didScheduleDataSync')
+          // [Teleterm customization] Always warm up AI model (no token check)
+          scheduleAiModelWarmup()
           finish()
         } else {
           logger.error('Database initialization failed, redirecting to login page')
-          finish('/login')
+          finish('/')
         }
       } else {
-        finish('/login')
+        finish('/')
       }
     } catch (error) {
       mark('chaterm/renderer/didFailRouteAuth')
@@ -171,10 +178,10 @@ export const beforeEach = async (to, _from, next) => {
         finish()
         return
       }
-      finish('/login')
+      finish('/')
     }
   } else {
-    finish('/login')
+    finish('/')
   }
 }
 

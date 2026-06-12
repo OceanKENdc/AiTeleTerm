@@ -1,4 +1,5 @@
 import { mark } from '@/utils/perf'
+// [Teleterm] Login kept for future use — eslint-disable-next-line
 import Login from '@/views/auth/login.vue'
 
 const Home = () => {
@@ -20,14 +21,15 @@ export const AppRoutes = [
     },
     component: Home
   },
-  {
-    path: '/login',
-    name: 'Login',
-    meta: {
-      requiresAuth: false
-    },
-    component: Login
-  },
+  // [Teleterm customization] Login route disabled — skip authentication
+  // {
+  //   path: '/login',
+  //   name: 'Login',
+  //   meta: {
+  //     requiresAuth: false
+  //   },
+  //   component: Login
+  // },
   {
     path: '/k8s',
     name: 'K8s',

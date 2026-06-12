@@ -568,6 +568,11 @@ export const useModelConfiguration = createGlobalState(() => {
 
       // Skip loading built-in models if user skipped login
       if (isSkippedLogin) {
+        // [Teleterm customization] Set default provider to OpenAI (New API compatible)
+        const currentProvider = await getGlobalState('apiProvider')
+        if (!currentProvider) {
+          await updateGlobalState('apiProvider', 'openai')
+        }
         return
       }
 

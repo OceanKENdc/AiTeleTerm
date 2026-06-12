@@ -230,7 +230,8 @@ const parsePolicyEnabled = (raw: unknown): boolean | null => {
 }
 const telemetryPolicyEnabled = parsePolicyEnabled(import.meta.env.RENDERER_TELEMETRY_ENABLED)
 const dataSyncPolicyEnabled = parsePolicyEnabled(import.meta.env.RENDERER_DATA_SYNC_ENABLED)
-const telemetryPolicyHidden = computed(() => telemetryPolicyEnabled === false)
+// [Teleterm customization] Always hide telemetry option — no telemetry backend configured
+const telemetryPolicyHidden = computed(() => true)
 const dataSyncPolicyHidden = computed(() => dataSyncPolicyEnabled === false)
 const parseDeployStatus = (raw: unknown): number => {
   if (typeof raw !== 'string') return 0

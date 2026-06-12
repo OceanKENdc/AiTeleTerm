@@ -20,5 +20,10 @@ export const setUserInfo = (info) => {
 }
 export const getUserInfo = () => {
   const userStore = userInfoStore(pinia)
+  // [Teleterm customization] Return guest user info when login is skipped
+  const isSkippedLogin = localStorage.getItem('login-skipped') === 'true'
+  if (isSkippedLogin) {
+    return { uid: 999999999, name: 'Guest', email: '', avatar: '', registrationType: '', token: '', subscription: '' }
+  }
   return userStore.userInfo
 }

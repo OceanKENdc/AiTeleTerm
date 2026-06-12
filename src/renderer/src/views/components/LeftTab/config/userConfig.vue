@@ -68,8 +68,9 @@
           </template>
           <Model />
         </a-tab-pane>
+        <!-- [Teleterm customization] Hide billing tab -->
         <a-tab-pane
-          v-if="deployStatus === 0"
+          v-if="false"
           key="4"
           type="card"
         >
@@ -144,7 +145,9 @@
           </template>
           <Shortcuts />
         </a-tab-pane>
+        <!-- [Teleterm customization] Hide trusted devices tab -->
         <a-tab-pane
+          v-if="false"
           key="13"
           type="card"
         >
@@ -235,6 +238,7 @@ import { getDocsBaseUrl } from '@/utils/edition'
 
 const activeKey = ref('0')
 
+// [Teleterm] deployStatus kept for future use
 const parseDeployStatus = (raw: unknown): number => {
   if (typeof raw !== 'string') return 0
   const normalized = raw.trim()
@@ -243,7 +247,7 @@ const parseDeployStatus = (raw: unknown): number => {
   if (!Number.isFinite(parsed)) return 0
   return parsed
 }
-const deployStatus = parseDeployStatus(import.meta.env.RENDERER_DEPLOY_STATUS)
+const deployStatus = parseDeployStatus(import.meta.env.RENDERER_DEPLOY_STATUS) // eslint-disable-line @typescript-eslint/no-unused-vars
 
 const switchToTerminalTab = () => {
   activeKey.value = '1'

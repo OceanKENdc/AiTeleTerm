@@ -111,7 +111,8 @@
         :title="$t(i.nameKey)"
         :mouse-enter-delay="1"
       >
-        <div v-if="i.key === 'user'">
+        <!-- [Teleterm customization] Hide user menu -->
+        <div v-if="false && i.key === 'user'">
           <p
             class="setting_menu user-menu-trigger"
             :class="{ active: activeKey === i.key, 'has-avatar': showUserAvatar }"
@@ -164,8 +165,9 @@
       </a-tooltip>
     </div>
 
+    <!-- [Teleterm customization] Hide user popup menu -->
     <div
-      v-if="showUserMenu"
+      v-if="false && showUserMenu"
       class="user-menu"
     >
       <div
