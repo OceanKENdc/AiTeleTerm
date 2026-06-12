@@ -138,7 +138,7 @@ export default {
     next: 'Next'
   },
   term: {
-    welcome: 'Welcome to use Chaterm',
+    welcome: 'Welcome to use TeleTerm',
     searchPlaceholder: 'Search terminal content...',
     searchPrevious: 'Previous (Shift+Enter)',
     searchNext: 'Next (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: 'Personal',
     contact: 'Contact us',
     welcome: 'Welcome to use',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: 'Account',
     emailLogin: 'Email',
     mobileLogin: 'Mobile',
@@ -205,7 +205,7 @@ export default {
     searchHost: 'Search host'
   },
   header: {
-    title: 'Chaterm Intelligent Terminal'
+    title: 'TeleTerm Intelligent Terminal'
   },
   user: {
     autoCompleteStatus: 'Auto completion',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: 'Cursor type',
     scrollBack: 'Number of scroll rollback lines',
     terminalType: 'Specify terminal type',
+    encoding: 'Character Encoding',
     install: 'Installed',
     installing: 'Installing',
     notInstall: 'Not Installed',
@@ -304,9 +305,9 @@ export default {
     telemetryEnabled: 'Enabled',
     telemetryDisabled: 'Disabled',
     telemetryDescription:
-      'Help improve Chaterm by sending anonymous usage data and error reports. We never send any code, prompt content, or personal information. For more information, please see our privacy policy.',
+      'Help improve TeleTerm by sending anonymous usage data and error reports. We never send any code, prompt content, or personal information. For more information, please see our privacy policy.',
     telemetryDescriptionText:
-      'Help improve Chaterm by sending anonymous usage data and error reports. We never send any code, prompt content, or personal information. For more information, please see our',
+      'Help improve TeleTerm by sending anonymous usage data and error reports. We never send any code, prompt content, or personal information. For more information, please see our',
     privacyPolicy: 'privacy policy',
     enterprise: 'Enterprise',
     personal: 'Personal',
@@ -611,7 +612,7 @@ export default {
     uninstalling: 'Uninstalling',
     uninstall: 'Uninstall',
     uninstallError: 'An error occurred during uninstallation',
-    uninstallDirectoryBusy: 'The plugin directory is currently in use and cannot be uninstalled. Please wait or restart Chaterm and try again.',
+    uninstallDirectoryBusy: 'The plugin directory is currently in use and cannot be uninstalled. Please wait or restart TeleTerm and try again.',
     install: 'Install',
     subscribe: 'Subscribe',
     update: 'Update',
@@ -622,7 +623,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: 'Support asset synchronization and direct asset connection',
       jmsPluginDoc: 'Plugin Overview',
-      jmsPluginHeader: 'Jumpserver Support is a bastion machine support tool specifically designed for Chaterm.',
+      jmsPluginHeader: 'Jumpserver Support is a bastion machine support tool specifically designed for TeleTerm.',
       jmsPluginFunc: 'Core Features',
       jmsPluginFuncAsset: 'Permission Mapping Sync',
       jmsPluginFuncAssetDetail:
@@ -688,7 +689,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: 'Start with one Chaterm module',
+      title: 'Start with one TeleTerm module',
       description:
         'Each module opens the relevant page and uses a spotlight layer to mark key areas. The background is disabled, while the highlighted target remains clickable.',
       progress: '{completed}/{total} completed'
@@ -1515,6 +1516,7 @@ export default {
   ssh: {
     disconnected: 'Disconnected.',
     pressEnterToReconnect: 'Press Enter to reconnect...',
+    recentSessions: 'Recent Sessions',
     disconnectError: 'Disconnect error: {message}',
     unknownError: 'Unknown error',
     connectionFailed: 'Connection failed: {message}',
@@ -1525,7 +1527,7 @@ export default {
     disconnectedFromHost: 'Disconnected from remote host({host}) at {date}',
     pressEnterToReconnectEn: 'Press Enter to reconnect...',
     connectingTo: 'Connecting to {ip}',
-    welcomeMessage: '{username}, Welcome to use Chaterm',
+    welcomeMessage: '{username}, Welcome to use TeleTerm',
     reconnecting: 'Reconnecting...',
     autoReconnect: {
       tag: 'AutoReconnect',

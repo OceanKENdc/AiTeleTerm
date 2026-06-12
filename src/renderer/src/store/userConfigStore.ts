@@ -20,6 +20,7 @@ export const userConfigStore = defineStore('userConfig', {
         dataSync: 'disabled',
         feature: 0.0,
         terminalType: 'xterm',
+        encoding: 'utf-8',
         theme: 'dark',
         background: {
           image: '',
@@ -76,6 +77,7 @@ export const userConfigStore = defineStore('userConfig', {
           dataSync: 'disabled',
           feature: 0.0,
           terminalType: 'xterm',
+          encoding: 'utf-8',
           theme: 'dark',
           background: {
             image: '',

@@ -40,6 +40,24 @@
           </a-select>
         </a-form-item>
         <a-form-item
+          :label="$t('user.encoding')"
+          class="user_my-ant-form-item"
+        >
+          <a-select
+            v-model:value="userConfig.encoding"
+            class="terminal-type-select"
+          >
+            <a-select-option value="utf-8">UTF-8</a-select-option>
+            <a-select-option value="gbk">GBK</a-select-option>
+            <a-select-option value="gb2312">GB2312</a-select-option>
+            <a-select-option value="gb18030">GB18030</a-select-option>
+            <a-select-option value="big5">Big5 (Traditional Chinese)</a-select-option>
+            <a-select-option value="euc-kr">EUC-KR (Korean)</a-select-option>
+            <a-select-option value="shift_jis">Shift_JIS (Japanese)</a-select-option>
+            <a-select-option value="iso-8859-1">ISO-8859-1 (Western European)</a-select-option>
+          </a-select>
+        </a-form-item>
+        <a-form-item
           :label="$t('user.fontFamily')"
           class="user_my-ant-form-item"
         >
@@ -464,6 +482,7 @@ const userConfig = ref<{
   middleMouseEvent: string
   rightMouseEvent: string
   terminalType: string
+  encoding: string
   pinchZoomStatus: number
   showCloseButton: number
   sshAgentsStatus: number
@@ -481,6 +500,7 @@ const userConfig = ref<{
   middleMouseEvent: 'paste',
   rightMouseEvent: 'contextMenu',
   terminalType: 'xterm-256color',
+  encoding: 'utf-8',
   pinchZoomStatus: 1,
   showCloseButton: 1,
   sshAgentsStatus: 2,
@@ -595,6 +615,7 @@ const loadSavedConfig = async () => {
         cursorBlink: savedConfig.cursorBlink !== false,
         lineHeight: typeof savedConfig.lineHeight === 'number' ? savedConfig.lineHeight : 1,
         localEchoEnabled: savedConfig.localEchoEnabled === true,
+        encoding: savedConfig.encoding || 'utf-8',
         sshProxyConfigs: (savedConfig.sshProxyConfigs || []) as ProxyConfig[]
       }
     } else {
@@ -820,6 +841,7 @@ const saveConfig = async () => {
       middleMouseEvent: userConfig.value.middleMouseEvent,
       rightMouseEvent: userConfig.value.rightMouseEvent,
       terminalType: userConfig.value.terminalType,
+      encoding: userConfig.value.encoding || 'utf-8',
       pinchZoomStatus: userConfig.value.pinchZoomStatus,
       showCloseButton: userConfig.value.showCloseButton,
       sshAgentsStatus: userConfig.value.sshAgentsStatus,

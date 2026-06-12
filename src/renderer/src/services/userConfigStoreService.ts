@@ -75,6 +75,7 @@ export interface UserConfig {
   lineHeight?: number
   localEchoEnabled?: boolean
   terminalType?: string
+  encoding?: string
   middleMouseEvent?: 'paste' | 'contextMenu' | 'closeTab' | 'none'
   rightMouseEvent?: 'paste' | 'contextMenu' | 'none'
   watermark: 'open' | 'close' | undefined

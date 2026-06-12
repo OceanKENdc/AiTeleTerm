@@ -1305,7 +1305,7 @@ const handleAttemptConnection = async (event, connectionInfo, resolve, reject, r
     username,
     keepaliveInterval: 10000, // Keep connection alive
     keepaliveCountMax: 3,
-    tryKeyboard: true, // Enable keyboard interactive authentication
+    tryKeyboard: false, // Disabled for direct connections to avoid spurious MFA prompts
     readyTimeout: KeyboardInteractiveTimeout, // Connection timeout, 30 seconds
     algorithms
   }
@@ -1617,7 +1617,10 @@ export const registerSSHHandlers = () => {
     return false
   })
 
-  ipcMain.handle('ssh:shell', async (event, { id, terminalType, cols, rows }) => {
+  ipcMain.handle('ssh:shell', async (event, { id, terminalType, cols, rows, encoding }) => {
+    const shellEncoding = encoding || 'utf-8'
+    const textDecoder = new TextDecoder(shellEncoding)
+    const stderrDecoder = new TextDecoder(shellEncoding)
     // Check if it's a JumpServer connection
     if (jumpserverConnections.has(id)) {
       // Use JumpServer shell handling
@@ -1670,7 +1673,7 @@ export const registerSSHHandlers = () => {
       }
 
       stream.on('data', (data) => {
-        const dataStr = data.toString('utf8')
+        const dataStr = textDecoder.decode(data, { stream: true })
         const lastCommand = jumpserverLastCommand.get(id)
         const exitCommands = ['exit', 'logout', '\x04']
 
@@ -1726,10 +1729,16 @@ export const registerSSHHandlers = () => {
       })
 
       stream.stderr.on('data', (data) => {
-        event.sender.send(`ssh:shell:stderr:${id}`, data.toString('utf8'))
+        event.sender.send(`ssh:shell:stderr:${id}`, stderrDecoder.decode(data, { stream: true }))
       })
 
       stream.on('close', () => {
+        // Flush any remaining bytes from textDecoder (trailing incomplete multibyte chars)
+        const tail = textDecoder.decode()
+        if (tail) {
+          bufferChunks.push(tail)
+          bufferLength += tail.length
+        }
         flushBuffer()
         logger.debug('JumpServer shell stream closed', { event: 'jumpserver.stream.close', connectionId: id })
         event.sender.send(`ssh:shell:close:${id}`)
@@ -1810,7 +1819,7 @@ export const registerSSHHandlers = () => {
 
       stream.on('data', (data) => {
         const markedCmd = markedCommands.get(id)
-        const chunk = data.toString('utf8')
+        const chunk = textDecoder.decode(data, { stream: true })
 
         if (markedCmd !== undefined) {
           markedCmd.output += chunk
@@ -1841,7 +1850,7 @@ export const registerSSHHandlers = () => {
       })
 
       stream.stderr?.on('data', (data) => {
-        event.sender.send(`ssh:shell:stderr:${id}`, data.toString('utf8'))
+        event.sender.send(`ssh:shell:stderr:${id}`, stderrDecoder.decode(data, { stream: true }))
       })
 
       stream.on('error', (err) => {
@@ -1849,6 +1858,12 @@ export const registerSSHHandlers = () => {
       })
 
       stream.on('close', () => {
+        // Flush any remaining bytes from textDecoder (trailing incomplete multibyte chars)
+        const tail = textDecoder.decode()
+        if (tail) {
+          bufferChunks.push(tail)
+          bufferLength += tail.length
+        }
         flushBuffer()
         const closeInfo = consumeShellCloseInfo(id)
         logger.info('Shell stream closed', {
@@ -2772,7 +2787,8 @@ export const pickReconnectConnectionInfo = (connectionInfo: any) => {
     asset_type: connectionInfo.asset_type,
     assetUuid: connectionInfo.assetUuid,
     targetIp: connectionInfo.targetIp,
-    terminalType: connectionInfo.terminalType
+    terminalType: connectionInfo.terminalType,
+    encoding: connectionInfo.encoding
   }
 }
 

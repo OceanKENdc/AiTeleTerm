@@ -138,7 +138,7 @@ export default {
     database: '데이터베이스'
   },
   term: {
-    welcome: 'Chaterm 사용을 환영합니다',
+    welcome: 'TeleTerm 사용을 환영합니다',
     searchPlaceholder: '터미널 내용 검색...',
     searchPrevious: '이전 (Shift+Enter)',
     searchNext: '다음 (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: '개인',
     contact: '연락처',
     welcome: '사용을 환영합니다',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: '계정 비밀번호',
     emailLogin: '이메일 인증 코드',
     mobileLogin: '휴대폰 인증',
@@ -205,7 +205,7 @@ export default {
     searchHost: '호스트 검색'
   },
   header: {
-    title: 'Chaterm 지능형 터미널'
+    title: 'TeleTerm 지능형 터미널'
   },
   user: {
     autoCompleteStatus: '자동 완성',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: '커서 유형',
     scrollBack: '스크롤 롤백 줄 수',
     terminalType: '터미널 유형',
+    encoding: '문자 인코딩',
     install: '설치',
     installing: '설치 중',
     notInstall: '설치 안 됨',
@@ -304,9 +305,9 @@ export default {
     telemetryEnabled: '활성화',
     telemetryDisabled: '비활성화',
     telemetryDescription:
-      '익명의 사용 데이터와 오류 보고서를 전송하여 Chaterm을 개선하는 데 도움을 줍니다. 코드, 프롬프트 내용, 개인 정보는 전송하지 않습니다. 자세한 내용은 개인 정보 보호 정책을 참조하세요.',
+      '익명의 사용 데이터와 오류 보고서를 전송하여 TeleTerm을 개선하는 데 도움을 줍니다. 코드, 프롬프트 내용, 개인 정보는 전송하지 않습니다. 자세한 내용은 개인 정보 보호 정책을 참조하세요.',
     telemetryDescriptionText:
-      '익명의 사용 데이터와 오류 보고서를 전송하여 Chaterm을 개선하는 데 도움을 줍니다. 코드, 프롬프트 내용, 개인 정보는 전송하지 않습니다. 자세한 내용은 개인 정보 보호 정책을 참조하세요.',
+      '익명의 사용 데이터와 오류 보고서를 전송하여 TeleTerm을 개선하는 데 도움을 줍니다. 코드, 프롬프트 내용, 개인 정보는 전송하지 않습니다. 자세한 내용은 개인 정보 보호 정책을 참조하세요.',
     privacyPolicy: '개인 정보 보호 정책',
     enterprise: '기업',
     personal: '개인',
@@ -605,7 +606,7 @@ export default {
     uninstalling: '삭제 중',
     uninstall: '삭제',
     uninstallError: '삭제 중 오류가 발생했습니다',
-    uninstallDirectoryBusy: '플러그인 디렉터리가 사용 중이어서 제거할 수 없습니다. 잠시 후 다시 시도하거나 Chaterm을 재시작한 후에 시도해 주세요.',
+    uninstallDirectoryBusy: '플러그인 디렉터리가 사용 중이어서 제거할 수 없습니다. 잠시 후 다시 시도하거나 TeleTerm을 재시작한 후에 시도해 주세요.',
     install: '설치',
     subscribe: '구독',
     update: '업데이트',
@@ -616,7 +617,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: '자산 동시 및 직접 연결 지원',
       jmsPluginDoc: '플러그인 개요',
-      jmsPluginHeader: 'Jumpserver Support는 Chaterm을 위해 특별히 제작된 요새기 보조 도구입니다.',
+      jmsPluginHeader: 'Jumpserver Support는 TeleTerm을 위해 특별히 제작된 요새기 보조 도구입니다.',
       jmsPluginFunc: '핵심 기능',
       jmsPluginFuncAsset: '권한 매핑 동기화',
       jmsPluginFuncAssetDetail: '배스천 호스트 계정 권한을 동기화하여 로컬 자산 목록과 클라우드 권한 설정이 엄격히 일치하도록 보장합니다.',
@@ -679,7 +680,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: '하나의 모듈부터 Chaterm 익히기',
+      title: '하나의 모듈부터 TeleTerm 익히기',
       description:
         '모듈을 선택하면 해당 페이지가 자동으로 열리고 핵심 영역이 강조됩니다. 가이드 중에는 강조되지 않은 영역이 잠시 비활성화되며, 현재 강조된 영역은 클릭할 수 있습니다.',
       progress: '{completed}/{total} 완료'
@@ -1504,6 +1505,7 @@ export default {
   ssh: {
     disconnected: '연결 끊김.',
     pressEnterToReconnect: '연결 재시도 (Enter)',
+    recentSessions: '최근 세션',
     disconnectError: '연결 오류: {message}',
     unknownError: '알 수 없는 오류',
     connectionFailed: '연결 실패: {message}',
@@ -1514,7 +1516,7 @@ export default {
     disconnectedFromHost: '원격 호스트({host})에서 연결 끊김 at {date}',
     pressEnterToReconnectEn: '연결 재시도 (Enter)',
     connectingTo: '{ip}에 연결 중...',
-    welcomeMessage: '{username}, Chaterm 사용을 환영합니다',
+    welcomeMessage: '{username}, TeleTerm 사용을 환영합니다',
     reconnecting: '연결 재시도 중...',
     terminalConnectionError: '연결 오류. 터미널 서버가 실행 중인지 확인해주세요.',
     autoReconnect: {

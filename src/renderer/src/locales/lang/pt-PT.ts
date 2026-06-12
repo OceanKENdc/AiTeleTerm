@@ -138,7 +138,7 @@ export default {
     database: 'Base de dados'
   },
   term: {
-    welcome: 'Bem-vindo a usar o Chaterm',
+    welcome: 'Bem-vindo a usar o TeleTerm',
     searchPlaceholder: 'Pesquisar conteúdo do terminal...',
     searchPrevious: 'Anterior (Shift+Enter)',
     searchNext: 'Seguinte (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: 'Pessoal',
     contact: 'Contacte-nos',
     welcome: 'Bem-vindo a usar',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: 'Iniciar Sessão com Conta',
     emailLogin: 'Iniciar Sessão com Email',
     mobileLogin: 'Iniciar Sessão com Telemóvel',
@@ -205,7 +205,7 @@ export default {
     searchHost: 'Pesquisar anfitrião'
   },
   header: {
-    title: 'Chaterm Terminal Inteligente'
+    title: 'TeleTerm Terminal Inteligente'
   },
   user: {
     autoCompleteStatus: 'Auto-completar',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: 'Tipo de cursor',
     scrollBack: 'Número de linhas de rollback do scroll',
     terminalType: 'Especificar tipo de terminal',
+    encoding: 'Codificação de caracteres',
     install: 'Instalado',
     installing: 'Instalando',
     notInstall: 'Não instalado',
@@ -304,9 +305,9 @@ export default {
     telemetryEnabled: 'Ativado',
     telemetryDisabled: 'Desativado',
     telemetryDescription:
-      'Ajude a melhorar o Chaterm enviando dados de uso anônimos e relatórios de erro. Nunca enviamos nenhum código, conteúdo de prompt ou informação pessoal. Para mais informações, por favor, consulte nossa política de privacidade.',
+      'Ajude a melhorar o TeleTerm enviando dados de uso anônimos e relatórios de erro. Nunca enviamos nenhum código, conteúdo de prompt ou informação pessoal. Para mais informações, por favor, consulte nossa política de privacidade.',
     telemetryDescriptionText:
-      'Ajude a melhorar o Chaterm enviando dados de uso anônimos e relatórios de erro. Nunca enviamos nenhum código, conteúdo de prompt ou informação pessoal. Para mais informações, por favor, consulte nossa',
+      'Ajude a melhorar o TeleTerm enviando dados de uso anônimos e relatórios de erro. Nunca enviamos nenhum código, conteúdo de prompt ou informação pessoal. Para mais informações, por favor, consulte nossa',
     privacyPolicy: 'política de privacidade',
     enterprise: 'Empresa',
     personal: 'Pessoal',
@@ -614,7 +615,8 @@ export default {
     uninstalling: 'Desinstalando',
     uninstall: 'Desinstalar',
     uninstallError: 'Ocorreu um erro durante a desinstalação',
-    uninstallDirectoryBusy: 'O diretório do plug-in está sendo ocupado e não pode ser desinstalado, aguarde ou reinicie o Chaterm e tente novamente.',
+    uninstallDirectoryBusy:
+      'O diretório do plug-in está sendo ocupado e não pode ser desinstalado, aguarde ou reinicie o TeleTerm e tente novamente.',
     install: 'Instalar',
     subscribe: 'Subscrever',
     update: 'Atualizar',
@@ -625,7 +627,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: 'Suporte a sincronização de ativos e conexão direta de ativos',
       jmsPluginDoc: 'Visão geral do plugin',
-      jmsPluginHeader: 'Jumpserver Support é uma ferramenta de suporte a máquinas bastião específicamente desenvolvida para Chaterm.',
+      jmsPluginHeader: 'Jumpserver Support é uma ferramenta de suporte a máquinas bastião específicamente desenvolvida para TeleTerm.',
       jmsPluginFunc: 'Funcionalidades principais',
       jmsPluginFuncAsset: 'Sincronização de mapeamento de permissões',
       jmsPluginFuncAssetDetail:
@@ -692,7 +694,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: 'Conhecer o Chaterm a partir de um módulo',
+      title: 'Conhecer o TeleTerm a partir de um módulo',
       description:
         'Selecione um módulo para abrir automaticamente a página correspondente e destacar as áreas principais. Durante o guia, as áreas não destacadas ficam temporariamente indisponíveis; a área destacada continua clicável.',
       progress: '{completed}/{total} concluído'
@@ -1523,6 +1525,7 @@ export default {
   ssh: {
     disconnected: 'Desconectado.',
     pressEnterToReconnect: 'Pressione Enter para reconectar...',
+    recentSessions: 'Sessões recentes',
     disconnectError: 'Erro ao desconectar: {message}',
     unknownError: 'Erro desconhecido',
     connectionFailed: 'Falha na conexão: {message}',
@@ -1533,7 +1536,7 @@ export default {
     disconnectedFromHost: 'Desconectado do host remoto({host}) em {date}',
     pressEnterToReconnectEn: 'Pressione Enter para reconectar...',
     connectingTo: 'Conectando a {ip}',
-    welcomeMessage: '{username}, Bem-vindo ao Chaterm',
+    welcomeMessage: '{username}, Bem-vindo ao TeleTerm',
     reconnecting: 'Reconectando...',
     terminalConnectionError: 'Erro de conexão. Por favor, verifique se o servidor terminal está em execução.',
     autoReconnect: {

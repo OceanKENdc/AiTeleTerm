@@ -3761,4 +3761,36 @@ defineExpose({
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+/* Tab connection status indicator */
+.dockview-theme-light .dv-tab.tab-connected .dv-default-tab-content::before,
+.dockview-theme-dark .dv-tab.tab-connected .dv-default-tab-content::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.dockview-theme-light .dv-tab.tab-disconnected,
+.dockview-theme-dark .dv-tab.tab-disconnected {
+  opacity: 0.65;
+}
+
+.dockview-theme-light .dv-tab.tab-disconnected .dv-default-tab-content::before,
+.dockview-theme-dark .dv-tab.tab-disconnected .dv-default-tab-content::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff6b6b;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
 </style>

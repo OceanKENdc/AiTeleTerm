@@ -138,7 +138,7 @@ export default {
     next: '下一页'
   },
   term: {
-    welcome: '欢迎使用 Chaterm',
+    welcome: '欢迎使用 TeleTerm',
     searchPlaceholder: '搜索终端内容...',
     searchPrevious: '上一个 (Shift+Enter)',
     searchNext: '下一个 (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: '个人版',
     contact: '联系我们',
     welcome: '欢迎使用',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: '账号密码',
     emailLogin: '邮箱验证码',
     mobileLogin: '手机验证码',
@@ -205,7 +205,7 @@ export default {
     searchHost: '搜索主机'
   },
   header: {
-    title: 'Chaterm智能终端'
+    title: 'TeleTerm智能终端'
   },
   user: {
     autoCompleteStatus: '自动补全',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: '光标样式',
     scrollBack: '终端回滚量',
     terminalType: '终端类型',
+    encoding: '字符编码',
     install: '安装',
     installing: '安装中',
     notInstall: '未安装',
@@ -302,9 +303,9 @@ export default {
     telemetryEnabled: '开启',
     telemetryDisabled: '关闭',
     telemetryDescription:
-      '通过发送匿名使用数据和错误报告帮助改进 Chaterm。我们绝不会发送任何代码、提示内容或个人信息。如需了解详细信息，请查看我们的隐私政策。',
+      '通过发送匿名使用数据和错误报告帮助改进 TeleTerm。我们绝不会发送任何代码、提示内容或个人信息。如需了解详细信息，请查看我们的隐私政策。',
     telemetryDescriptionText:
-      '通过发送匿名使用数据和错误报告帮助改进 Chaterm。我们绝不会发送任何代码、提示内容或个人信息。如需了解详细信息，请查看我们的',
+      '通过发送匿名使用数据和错误报告帮助改进 TeleTerm。我们绝不会发送任何代码、提示内容或个人信息。如需了解详细信息，请查看我们的',
     privacyPolicy: '隐私政策',
     enterprise: '企业用户',
     personal: '个人用户',
@@ -600,7 +601,7 @@ export default {
     uninstalling: '正在卸载',
     uninstall: '卸载',
     uninstallError: '卸载过程中发生错误',
-    uninstallDirectoryBusy: '插件目录正在被占用，无法卸载，请稍候或重启 Chaterm 后再试。',
+    uninstallDirectoryBusy: '插件目录正在被占用，无法卸载，请稍候或重启 TeleTerm 后再试。',
     install: '安装',
     subscribe: '订阅',
     update: '更新',
@@ -611,7 +612,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: '支持资产同步与资产直连',
       jmsPluginDoc: '插件概述',
-      jmsPluginHeader: 'Jumpserver Support 是专为Chaterm打造的堡垒机辅助工具。',
+      jmsPluginHeader: 'Jumpserver Support 是专为TeleTerm打造的堡垒机辅助工具。',
       jmsPluginFunc: '核心功能',
       jmsPluginFuncAsset: '权限映射同步',
       jmsPluginFuncAssetDetail: '支持同步堡垒机账号权限，确保本地资产列表与云端授权严格一致',
@@ -672,7 +673,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: '从一个模块开始熟悉 Chaterm',
+      title: '从一个模块开始熟悉 TeleTerm',
       description: '选择模块后会自动打开对应页面，并高亮展示关键区域。引导过程中，非高亮区域将暂时不可操作，当前高亮区域仍可点击。',
       progress: '已完成 {completed}/{total}'
     },
@@ -1493,6 +1494,7 @@ export default {
   ssh: {
     disconnected: '已断开连接。',
     pressEnterToReconnect: '按 Enter 键重新连接...',
+    recentSessions: '最近连接',
     disconnectError: '断开连接错误: {message}',
     unknownError: '未知错误',
     connectionFailed: '连接失败: {message}',
@@ -1503,7 +1505,7 @@ export default {
     disconnectedFromHost: '与远程主机({host})断开连接于 {date}',
     pressEnterToReconnectEn: '按 Enter 键重新连接...',
     connectingTo: '连接到 {ip}',
-    welcomeMessage: '{username}, 欢迎您使用 Chaterm 智能终端',
+    welcomeMessage: '{username}, 欢迎您使用 TeleTerm 智能终端',
     reconnecting: '正在重新连接...',
     terminalConnectionError: '连接错误。请检查终端服务器是否运行。',
     autoReconnect: {

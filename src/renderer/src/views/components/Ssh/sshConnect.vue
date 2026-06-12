@@ -4,6 +4,8 @@
     class="terminal-container"
     :class="{ 'transparent-bg': isTransparent }"
     :data-ssh-connect-id="currentConnectionId"
+    @mousemove="handleTerminalMouseMove"
+    @mouseleave="scheduleHideToolbar"
   >
     <SearchComp
       v-if="showSearch"
@@ -17,6 +19,80 @@
       @contextmenu="handleRightClick"
       @mousedown="handleMouseDown"
     >
+    </div>
+    <!-- Floating toolbar for connection actions and encoding -->
+    <div
+      class="terminal-toolbar"
+      @mouseenter="showToolbar = true"
+      @mouseleave="scheduleHideToolbar"
+    >
+      <div
+        v-show="showToolbar"
+        class="terminal-toolbar-content"
+      >
+        <button
+          v-if="isConnected"
+          class="toolbar-btn toolbar-btn-disconnect"
+          :title="$t('common.disconnect')"
+          @click="disconnectSSH"
+        >
+          <span class="toolbar-icon">&#x23FB;</span>
+          <span class="toolbar-label">{{ $t('common.disconnect') }}</span>
+        </button>
+        <button
+          v-else
+          class="toolbar-btn toolbar-btn-reconnect"
+          :title="$t('common.reconnect')"
+          @click="connectSSH()"
+        >
+          <span class="toolbar-icon">&#x21BB;</span>
+          <span class="toolbar-label">{{ $t('common.reconnect') }}</span>
+        </button>
+        <div class="toolbar-encoding-select">
+          <a-select
+            v-model:value="currentEncoding"
+            size="small"
+            :bordered="false"
+            class="encoding-select"
+            @change="handleEncodingChange"
+          >
+            <a-select-option value="utf-8">UTF-8</a-select-option>
+            <a-select-option value="gbk">GBK</a-select-option>
+            <a-select-option value="gb2312">GB2312</a-select-option>
+            <a-select-option value="gb18030">GB18030</a-select-option>
+            <a-select-option value="big5">Big5</a-select-option>
+            <a-select-option value="euc-kr">EUC-KR</a-select-option>
+            <a-select-option value="shift_jis">Shift_JIS</a-select-option>
+            <a-select-option value="iso-8859-1">ISO-8859-1</a-select-option>
+          </a-select>
+        </div>
+        <button
+          v-if="!isConnected"
+          class="toolbar-btn toolbar-btn-history"
+          :title="$t('ssh.recentSessions')"
+          @click="toggleSessionList"
+        >
+          <span class="toolbar-icon">&#x1F553;</span>
+          <span class="toolbar-label">{{ $t('ssh.recentSessions') }}</span>
+        </button>
+      </div>
+      <!-- Recent sessions dropdown -->
+      <div
+        v-if="showSessionList && sessionHistory.length > 0"
+        class="session-list-dropdown"
+        @mouseenter="showToolbar = true"
+        @mouseleave="scheduleHideToolbar"
+      >
+        <div
+          v-for="session in sessionHistory"
+          :key="session.id"
+          class="session-item"
+          @click="reconnectToSession(session)"
+        >
+          <span class="session-item-title">{{ session.title }}</span>
+          <span class="session-item-detail">{{ session.username }}@{{ session.host }}:{{ session.port }}</span>
+        </div>
+      </div>
     </div>
     <ZmodemProgress
       v-model:visible="progressModalVisible"
@@ -150,6 +226,8 @@ import { LocalEchoController } from './utils/localEcho'
 import { resolveAliasExpansion, shouldSuppressCtrlVAfterNativePaste } from './utils/terminalInput'
 import { applyTerminalRuntimeConfig, TERMINAL_RUNTIME_CONFIG_CHANGED_EVENT, type TerminalRuntimeConfig } from '@/utils/terminalRuntimeConfig'
 import { createTerminalWriteQueue, type TerminalWriteQueue } from '@/utils/terminalWriteQueue'
+import { sessionStore as useSessionStore } from '@/store/sessionStore'
+import type { SessionEntry } from '@/store/sessionStore'
 
 // Pre-compiled regex constants for checkFullScreenClear / checkHeavyUiStyle (avoid re-creation per call)
 const CLEAR_SCREEN_PATTERNS = [
@@ -427,6 +505,90 @@ const showSearch = ref(false)
 const searchAddon = ref<SearchAddon | null>(null)
 const showAiButton = ref(false)
 let jumpServerStatusHandler: ReturnType<typeof createJumpServerStatusHandler> | null = null
+
+// Floating toolbar state
+const showToolbar = ref(false)
+const currentEncoding = ref('utf-8')
+let hideToolbarTimer: ReturnType<typeof setTimeout> | null = null
+
+const scheduleHideToolbar = () => {
+  hideToolbarTimer = setTimeout(() => {
+    showToolbar.value = false
+    showSessionList.value = false
+  }, 500)
+}
+
+const handleEncodingChange = async (newEncoding: string) => {
+  currentEncoding.value = newEncoding
+  // Save encoding to user config
+  try {
+    const { userConfigStore: configService } = await import('@/services/userConfigStoreService')
+    const savedConfig = await configService.getConfig()
+    await configService.saveConfig({ ...savedConfig, encoding: newEncoding })
+  } catch (error) {
+    logger.error('Failed to save encoding config', { error: error })
+  }
+}
+
+const handleTerminalMouseMove = (e: MouseEvent) => {
+  if (hideToolbarTimer) {
+    clearTimeout(hideToolbarTimer)
+    hideToolbarTimer = null
+  }
+  // Show toolbar when mouse is within 40px of the top edge
+  if (e.clientY - (e.currentTarget as HTMLElement).getBoundingClientRect().top < 40) {
+    showToolbar.value = true
+  }
+}
+
+// Session history management
+const showSessionList = ref(false)
+const sessionHistory = ref<SessionEntry[]>([])
+
+const refreshSessionHistory = () => {
+  try {
+    const store = useSessionStore()
+    sessionHistory.value = store.recentSessionsLimited
+  } catch {
+    sessionHistory.value = []
+  }
+}
+
+const saveSessionToHistory = () => {
+  try {
+    const store = useSessionStore()
+    const connData = props.connectData as sshConnectData
+    if (!connData?.ip && !connData?.hostname) return
+    store.addOrUpdate({
+      id: connectionId.value,
+      host: connData.ip || connData.hostname || '',
+      port: connData.port || 22,
+      username: connData.username || '',
+      title: props.serverInfo?.title || props.serverInfo?.label || connData.hostname || '',
+      terminalType: config.terminalType,
+      encoding: currentEncoding.value
+    })
+    refreshSessionHistory()
+  } catch {
+    // Ignore errors saving session history
+  }
+}
+
+const toggleSessionList = () => {
+  refreshSessionHistory()
+  showSessionList.value = !showSessionList.value
+}
+
+const reconnectToSession = (session: SessionEntry) => {
+  showSessionList.value = false
+  // Apply encoding from the selected session
+  if (session.encoding && session.encoding !== currentEncoding.value) {
+    currentEncoding.value = session.encoding
+    handleEncodingChange(session.encoding)
+  }
+  connectSSH()
+}
+
 const translateJumpServerStatus = (data: JumpServerStatusData) => {
   if (data.messageKey) {
     return t(data.messageKey, data.messageParams || {})
@@ -605,6 +767,7 @@ onMounted(async () => {
   config = await serviceUserConfig.getConfig()
   dbConfigStash = config
   queryCommandFlag.value = config.autoCompleteStatus == 1
+  currentEncoding.value = config.encoding || 'utf-8'
 
   // Load keyword highlight configuration
   try {
@@ -1996,12 +2159,14 @@ const startShell = async () => {
     const result = await api.shell({
       id: connectionId.value,
       terminalType: config.terminalType,
+      encoding: config.encoding || 'utf-8',
       cols: terminal.value?.cols || 80,
       rows: terminal.value?.rows || 24
     })
     initZmodem()
     if (result.status === 'success') {
       isConnected.value = true
+      saveSessionToHistory()
       void loadOsInfoOnce()
       const removeDataListener = api.onShellData(connectionId.value, (response: MarkedResponse) => {
         const preparedResponse = prepareIncomingShellResponse(response)
@@ -6015,6 +6180,133 @@ const createCtrlLinkProvider = (term: Terminal): ILinkProvider => {
 .terminal {
   width: 100%;
   height: 100%;
+}
+
+.terminal-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  z-index: 10;
+  padding: 2px 4px;
+}
+
+.terminal-toolbar-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-color, rgba(30, 30, 30, 0.85));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  padding: 4px 8px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-color, #ccc);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: all 0.2s;
+
+  &:hover {
+    background: var(--hover-bg-color, rgba(255, 255, 255, 0.1));
+  }
+}
+
+.toolbar-btn-reconnect {
+  color: #52c41a;
+  font-weight: 500;
+
+  &:hover {
+    background: rgba(82, 196, 26, 0.15);
+  }
+}
+
+.toolbar-btn-disconnect {
+  &:hover {
+    color: #ff4d4f;
+    background: rgba(255, 77, 79, 0.15);
+  }
+}
+
+.toolbar-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.toolbar-label {
+  font-size: 12px;
+}
+
+.toolbar-encoding-select {
+  :deep(.ant-select) {
+    font-size: 11px;
+    color: var(--text-color, #ccc);
+
+    .ant-select-selector {
+      padding: 0 4px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      min-height: 22px !important;
+    }
+
+    .ant-select-selection-item {
+      line-height: 22px !important;
+      font-size: 11px;
+    }
+  }
+}
+
+.toolbar-btn-history {
+  color: var(--text-color-tertiary, #999);
+}
+
+.session-list-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--bg-color-secondary, #252526);
+  border: 1px solid var(--border-color, #404040);
+  border-radius: 4px;
+  min-width: 220px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.session-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &:hover {
+    background: var(--hover-bg-color, #2a2d2e);
+  }
+}
+
+.session-item-title {
+  font-size: 12px;
+  color: var(--text-color, #ccc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.session-item-detail {
+  font-size: 10px;
+  color: var(--text-color-tertiary, #888);
 }
 
 .xterm-screen {

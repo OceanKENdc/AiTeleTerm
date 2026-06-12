@@ -43,6 +43,8 @@
             :is-active="isActive"
             @close-tab-in-term="closeTab"
             @create-new-term="createNewTerm"
+            @connect-s-s-h="handleConnectSSH"
+            @disconnect-s-s-h="handleDisconnectSSH"
           />
         </template>
         <template v-else-if="localTab.type === 'k8s'">
@@ -99,7 +101,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, ref, ComponentPublicInstance, onMounted, watch, nextTick } from 'vue'
+import { computed, ref, ComponentPublicInstance, onMounted, onUnmounted, watch, nextTick, unref, type Ref } from 'vue'
 import { userConfigStore } from '@/store/userConfigStore'
 import 'splitpanes/dist/splitpanes.css'
 import UserInfo from '@views/components/LeftTab/config/userInfo.vue'
@@ -317,6 +319,56 @@ onMounted(() => {
   props.params?.api?.onDidActiveChange?.((event) => {
     isActive.value = event.isActive
   })
+})
+
+// -- Tab connection status indicator --
+const findMyTabElement = (): HTMLElement | null => {
+  try {
+    const panelApi = props.params?.api
+    if (!panelApi) return null
+    const group = panelApi.group
+    if (!group?.element) return null
+    const tabs = Array.from(group.element.querySelectorAll('.dv-tab'))
+    const groupPanels = group.panels
+    if (!groupPanels) return null
+    const myIndex = groupPanels.findIndex((p: any) => p.id === panelApi.id)
+    if (myIndex === -1) return null
+    return (tabs[myIndex] as HTMLElement) || null
+  } catch {
+    return null
+  }
+}
+
+const updateTabConnectedState = (connected: boolean) => {
+  const tabEl = findMyTabElement()
+  if (!tabEl) return
+  if (connected) {
+    tabEl.classList.add('tab-connected')
+    tabEl.classList.remove('tab-disconnected')
+    tabEl.setAttribute('data-connected', 'true')
+  } else {
+    tabEl.classList.remove('tab-connected')
+    tabEl.classList.add('tab-disconnected')
+    tabEl.setAttribute('data-connected', 'false')
+  }
+}
+
+const handleConnectSSH = (payload: { isConnected: boolean | Ref<boolean> }) => {
+  const connected = unref(payload?.isConnected) ?? true
+  updateTabConnectedState(connected)
+}
+
+const handleDisconnectSSH = (payload: { isConnected: boolean | Ref<boolean> }) => {
+  const connected = unref(payload?.isConnected) ?? false
+  updateTabConnectedState(connected)
+}
+
+onUnmounted(() => {
+  const tabEl = findMyTabElement()
+  if (tabEl) {
+    tabEl.classList.remove('tab-connected', 'tab-disconnected')
+    tabEl.removeAttribute('data-connected')
+  }
 })
 
 defineExpose({

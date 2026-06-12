@@ -138,7 +138,7 @@ export default {
     database: 'قاعدة البيانات'
   },
   term: {
-    welcome: 'مرحبا بك في استخدام Chaterm',
+    welcome: 'مرحبا بك في استخدام TeleTerm',
     searchPlaceholder: 'بحث في محتوى التبويب...',
     searchPrevious: 'السابق (Shift+Enter)',
     searchNext: 'التالي (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: 'الشخصي',
     contact: 'تواصل معنا',
     welcome: 'مرحبا بك في استخدام',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: 'الحساب',
     emailLogin: 'البريد الإلكتروني',
     mobileLogin: 'الهاتف',
@@ -205,7 +205,7 @@ export default {
     searchHost: 'البحث عن المضيف'
   },
   header: {
-    title: 'Chaterm التبويب الذكي'
+    title: 'TeleTerm التبويب الذكي'
   },
   user: {
     autoCompleteStatus: 'التكميل التلقائي',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: 'Cursor type',
     scrollBack: 'عدد خطوط الترجمة العكسية',
     terminalType: 'تحديد نوع التبويب',
+    encoding: 'ترميز الأحرف',
     install: 'مثبت',
     installing: 'يتم التثبيت',
     notInstall: 'غير مثبت',
@@ -304,9 +305,9 @@ export default {
     telemetryEnabled: 'مفعل',
     telemetryDisabled: 'معطل',
     telemetryDescription:
-      'ساعد Chaterm بتحسينه عن طريق إرسال بيانات الاستخدام المجهولة وتقارير الأخطاء. نحن لا نرسل أي كود، محتوى الطلب، أو معلومات شخصية. لمزيد من المعلومات، يرجى إعرض سياسة الخصوصية.',
+      'ساعد TeleTerm بتحسينه عن طريق إرسال بيانات الاستخدام المجهولة وتقارير الأخطاء. نحن لا نرسل أي كود، محتوى الطلب، أو معلومات شخصية. لمزيد من المعلومات، يرجى إعرض سياسة الخصوصية.',
     telemetryDescriptionText:
-      'ساعد Chaterm بتحسينه عن طريق إرسال بيانات الاستخدام المجهولة وتقارير الأخطاء. نحن لا نرسل أي كود، محتوى الطلب، أو معلومات شخصية. لمزيد من المعلومات، يرجى إعرض سياسة الخصوصية.',
+      'ساعد TeleTerm بتحسينه عن طريق إرسال بيانات الاستخدام المجهولة وتقارير الأخطاء. نحن لا نرسل أي كود، محتوى الطلب، أو معلومات شخصية. لمزيد من المعلومات، يرجى إعرض سياسة الخصوصية.',
     privacyPolicy: 'سياسة الخصوصية',
     enterprise: 'المؤسسة',
     personal: 'الشخصي',
@@ -609,7 +610,7 @@ export default {
     uninstalling: 'جاري إلغاء التثبيت',
     uninstall: 'إلغاء التثبيت',
     uninstallError: 'حدث خطأ أثناء إلغاء التثبيت',
-    uninstallDirectoryBusy: 'دليل الإضافات مشغول حالياً، لا يمكن إلغاء التثبيت، يرجى الانتظار أو إعادة تشغيل Chaterm ثم المحاولة مرة أخرى.',
+    uninstallDirectoryBusy: 'دليل الإضافات مشغول حالياً، لا يمكن إلغاء التثبيت، يرجى الانتظار أو إعادة تشغيل TeleTerm ثم المحاولة مرة أخرى.',
     install: 'تثبيت',
     subscribe: 'اشتراك',
     update: 'تحديث',
@@ -620,7 +621,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: 'دعم تزامن الأصول والاتصال المباشر بالأصول',
       jmsPluginDoc: 'نظرة عامة على الامتداد',
-      jmsPluginHeader: 'Jumpserver Support هو أداة معدة من أجل Chaterm.',
+      jmsPluginHeader: 'Jumpserver Support هو أداة معدة من أجل TeleTerm.',
       jmsPluginFunc: 'الميزات الأساسية',
       jmsPluginFuncAsset: 'تزامن الأصول',
       jmsPluginFuncAssetDetail: 'تزامن أصول الأصول لضمان تطابق الأصول المحلية مع الأصول السحابية.',
@@ -684,7 +685,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: 'تعرّف على Chaterm من خلال وحدة واحدة',
+      title: 'تعرّف على TeleTerm من خلال وحدة واحدة',
       description:
         'اختر وحدة لفتح الصفحة المقابلة تلقائياً وإبراز المناطق المهمة. أثناء الدليل، تصبح المناطق غير المميزة غير قابلة للاستخدام مؤقتاً، بينما تظل المنطقة المميزة قابلة للنقر.',
       progress: 'تم إكمال {completed}/{total}'
@@ -1509,6 +1510,7 @@ export default {
   ssh: {
     disconnected: 'مفصول.',
     pressEnterToReconnect: 'اضغط على Enter لإعادة الاتصال...',
+    recentSessions: 'الجلسات الأخيرة',
     disconnectError: 'فشل الاتصال: {message}',
     unknownError: 'خطأ غير معروف',
     connectionFailed: 'فشل الاتصال: {message}',
@@ -1519,7 +1521,7 @@ export default {
     disconnectedFromHost: 'مفصول من الخادم البعيد({host}) في {date}',
     pressEnterToReconnectEn: 'اضغط على Enter لإعادة الاتصال...',
     connectingTo: 'يتم الاتصال بـ {ip}',
-    welcomeMessage: '{username}, مرحبا بك في Chaterm',
+    welcomeMessage: '{username}, مرحبا بك في TeleTerm',
     reconnecting: 'جاري الاتصال...',
     terminalConnectionError: 'خطأ في الاتصال. الرجاء التحقق من أن الخادم المحلي يعمل.',
     autoReconnect: {

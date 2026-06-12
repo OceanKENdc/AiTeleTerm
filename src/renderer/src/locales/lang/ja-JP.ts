@@ -138,7 +138,7 @@ export default {
     database: 'データベース'
   },
   term: {
-    welcome: 'Chaterm へようこそ',
+    welcome: 'TeleTerm へようこそ',
     searchPlaceholder: 'ターミナルの内容を検索...',
     searchPrevious: '前へ (Shift+Enter)',
     searchNext: '次へ (Enter)'
@@ -148,7 +148,7 @@ export default {
     personal: '個人',
     contact: 'お問い合わせ',
     welcome: 'ようこそ',
-    title: 'Chaterm',
+    title: 'TeleTerm',
     accountLogin: 'アカウントパスワード',
     emailLogin: 'メール認証コード',
     mobileLogin: '携帯認証',
@@ -205,7 +205,7 @@ export default {
     searchHost: 'ホストを検索'
   },
   header: {
-    title: 'Chaterm インテリジェントターミナル'
+    title: 'TeleTerm インテリジェントターミナル'
   },
   user: {
     autoCompleteStatus: '自動補完',
@@ -220,6 +220,7 @@ export default {
     cursorStyle: 'カーソルタイプ',
     scrollBack: 'スクロールバック行数',
     terminalType: 'ターミナルタイプを指定',
+    encoding: '文字エンコーディング',
     install: 'インストール済み',
     installing: 'インストール中',
     notInstall: '未インストール',
@@ -304,9 +305,9 @@ export default {
     telemetryEnabled: '有効',
     telemetryDisabled: '無効',
     telemetryDescription:
-      '匿名の使用データとエラーレポートを送信することで、Chatermの改善にご協力ください。コード、プロンプト内容、個人情報は一切送信しません。詳細については、プライバシーポリシーをご覧ください。',
+      '匿名の使用データとエラーレポートを送信することで、TeleTermの改善にご協力ください。コード、プロンプト内容、個人情報は一切送信しません。詳細については、プライバシーポリシーをご覧ください。',
     telemetryDescriptionText:
-      '匿名の使用データとエラーレポートを送信することで、Chatermの改善にご協力ください。コード、プロンプト内容、個人情報は一切送信しません。詳細については、',
+      '匿名の使用データとエラーレポートを送信することで、TeleTermの改善にご協力ください。コード、プロンプト内容、個人情報は一切送信しません。詳細については、',
     privacyPolicy: 'プライバシーポリシー',
     enterprise: 'エンタープライズ',
     personal: '個人',
@@ -611,7 +612,7 @@ export default {
     uninstall: 'アンインストール',
     uninstallError: 'アンインストール中にエラーが発生しました',
     uninstallDirectoryBusy:
-      'プラグインディレクトリが使用中です。アンインストールできません。しばらく待ったり、Chatermを再起動してからお試しください。',
+      'プラグインディレクトリが使用中です。アンインストールできません。しばらく待ったり、TeleTermを再起動してからお試しください。',
     install: 'インストール',
     subscribe: '購読',
     update: '更新',
@@ -622,7 +623,7 @@ export default {
     jumpserverSupport: {
       jmsPluginDesc: '資産の同期化と資産の直接接続をサポート',
       jmsPluginDoc: 'プラグインの概要',
-      jmsPluginHeader: 'Jumpserver SupportはChaterm用に作られた砦機の補助ツールです。',
+      jmsPluginHeader: 'Jumpserver SupportはTeleTerm用に作られた砦機の補助ツールです。',
       jmsPluginFunc: '主な機能',
       jmsPluginFuncAsset: '権限マッピング同期',
       jmsPluginFuncAssetDetail: '踏み台サーバーのアカウント権限を同期し、ローカルの資産リストをクラウドの権限設定と厳密に一致させます。',
@@ -685,7 +686,7 @@ export default {
   },
   onboarding: {
     guide: {
-      title: 'モジュールから Chaterm を理解する',
+      title: 'モジュールから TeleTerm を理解する',
       description:
         'モジュールを選択すると対応するページが自動で開き、重要な領域が強調表示されます。ガイド中は強調されていない領域は一時的に操作できず、現在の強調領域はクリックできます。',
       progress: '{completed}/{total} 完了'
@@ -1511,6 +1512,7 @@ export default {
   ssh: {
     disconnected: '切断されました。',
     pressEnterToReconnect: 'Enterキーを押して再接続...',
+    recentSessions: '最近のセッション',
     disconnectError: '切断エラー: {message}',
     unknownError: '不明なエラー',
     connectionFailed: '接続に失敗しました: {message}',
@@ -1521,7 +1523,7 @@ export default {
     disconnectedFromHost: 'リモートホスト({host})から切断されました: {date}',
     pressEnterToReconnectEn: 'Enterキーを押して再接続...',
     connectingTo: '接続中: {ip}',
-    welcomeMessage: '{username}, Chatermを使用してください',
+    welcomeMessage: '{username}, TeleTermを使用してください',
     reconnecting: '再接続中...',
     terminalConnectionError: '接続エラー。ターミナルサーバーが実行中かどうかを確認してください。',
     autoReconnect: {
