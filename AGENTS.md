@@ -1,4 +1,4 @@
-# Chaterm Project AGENTS.md
+# Teleterm Project AGENTS.md
 
 This document is intended for "AI coding agents/Agent tools" (such as the built-in Agent in this repository, various automated PR bots, and IDE-based intelligent coding assistants). The goal is to help agents quickly and correctly complete changes without disturbing human collaborators, while maintaining unified repository style, maintainability, and verifiability.
 

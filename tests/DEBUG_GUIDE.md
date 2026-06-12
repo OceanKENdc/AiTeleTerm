@@ -1,6 +1,6 @@
 # Playwright E2E Testing Debug Guide
 
-This guide will help you debug Playwright E2E tests in the Chaterm project, including test files such as `tests/e2e/AI-functions.test.ts`.
+This guide will help you debug Playwright E2E tests in the Teleterm project, including test files such as `tests/e2e/AI-functions.test.ts`.
 
 ## Prerequisites
 
@@ -478,6 +478,6 @@ console.log('Memory usage:', {
 
 ---
 
-**Note**: This guide is based on the current Chaterm project structure and AI function design. If the project structure changes, please update this guide accordingly.
+**Note**: This guide is based on the current Teleterm project structure and AI function design. If the project structure changes, please update this guide accordingly.
 
 If you encounter issues not covered in this guide, please refer to the project's [Test Documentation](./tests/README.md) or submit an issue.

@@ -1,6 +1,6 @@
-# Chaterm Testing Guide
+# Teleterm Testing Guide
 
-This is a comprehensive testing documentation that explains how to run and extend various tests for the Chaterm project.
+This is a comprehensive testing documentation that explains how to run and extend various tests for the Teleterm project.
 
 ## 🎯 Test Architecture Overview
 

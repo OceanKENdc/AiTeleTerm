@@ -1,6 +1,6 @@
-# Chaterm Contributing Guide
+# Teleterm Contributing Guide
 
-We warmly welcome your contributions! This guide will help you understand how to effectively contribute to the Chaterm project.
+We warmly welcome your contributions! This guide will help you understand how to effectively contribute to the Teleterm project.
 
 ## Ways to Contribute
 
@@ -28,8 +28,8 @@ We use GitHub to host code, track issues and feature requests, and accept Pull R
 
    ```bash
    # Fork the repository on GitHub, then clone your fork
-   git clone https://github.com/YOUR_USERNAME/Chaterm.git
-   cd Chaterm
+   git clone https://github.com/YOUR_USERNAME/Teleterm.git
+   cd Teleterm
    ```
 
 2. Install necessary development tools:
@@ -57,7 +57,7 @@ We use GitHub to host code, track issues and feature requests, and accept Pull R
 ## Project Structure
 
 ```
-Chaterm/
+Teleterm/
 ├── src/
 │   ├── main/          # Electron main process
 │   ├── preload/       # Preload scripts
@@ -114,4 +114,4 @@ If you have any questions about contributing, please create an issue using the "
 
 ## License
 
-By contributing to Chaterm, you agree that your contributions will be licensed under the same terms as the project.
+By contributing to Teleterm, you agree that your contributions will be licensed under the same terms as the project.

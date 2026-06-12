@@ -4,9 +4,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-Chaterm 是一个基于 Electron 的 AI 驱动终端工具，具备智能命令补全、多设备管理、AI Agent 能力和企业级安全特性。
+Teleterm 是基于 Chaterm 开源项目二次开发的企业定制版 AI 终端工具，具备智能命令补全、多设备管理、AI Agent 能力和企业级安全特性。
 
-**技术栈：** Vue 3 + TypeScript + Pinia + Ant Design Vue + Monaco Editor + xterm.js + Electron 30 + better-sqlite3 + ssh2 + node-pty + Anthropic/OpenAI/Bedrock/Ollama + Vitest + Playwright
+**技术栈：** Vue 3 + TypeScript + Pinia + Ant Design Vue + Monaco Editor + xterm.js + Electron 30 + better-sqlite3 + ssh2 + node-pty + OpenAI 兼容接口(New API) + Vitest + Playwright
+
+## 定制化说明
+
+本项目从 Chaterm fork 而来，主要定制点如下：
+
+### 品牌替换
+
+- 项目名称：Chaterm → Teleterm
+- 入口文件：`package.json`（`name`/`description`/`author`/`homepage`）
+- 版本配置：`build/edition-config/{cn,global}.json`（`displayName` 字段）
+- 运行时配置：`src/main/config/edition.ts`（协议前缀等）
+- 渲染进程：搜索所有 `brandingConfig` 引用和 logo 资源
+
+### 登录绕过（直接进入主界面）
+
+- 路由守卫：`src/renderer/src/router/guards.ts` — 控制 `requiresAuth` 逻辑
+- 登录页面：`src/renderer/src/views/auth/login.vue`
+- 目标：去掉登录流程，启动后直接进入 Home 路由
+
+### 默认 AI 模型（New API 接口）
+
+- 供应商类型：`src/renderer/src/agent/storage/shared.ts` 中的 `ApiProvider`
+- 模型设置界面：`src/renderer/src/views/components/LeftTab/setting/model.vue`
+- 供应商适配器：`src/main/agent/api/providers/openai.ts` — 使用 `openai` provider + 自定义 `openAiBaseUrl` 对接 New API
+- 默认配置入口：`src/renderer/src/agent/storage/state.ts` 和 `shared.ts`
+
+### 待规划定制
+
+- 功能删减清单（待确认）
+- 新增功能清单（待确认）
 
 ## 核心架构
 
@@ -164,7 +194,7 @@ npm run lint && npm run typecheck && npm test
 
 ## 国际化
 
-所有用户可见文本必须翻译到全部 11 个语言文件，位于 `src/renderer/src/locales/lang/`：`zh-CN` `zh-TW` `en-US` `ja-JP` `ko-KR` `de-DE` `fr-FR` `it-IT` `pt-PT` `ru-RU` `ar-AR`
+所有用户可见文本必须翻译到全部 11 个语言文件，位于 `src/renderer/src/locales/lang/`：`zh-CN` `zh-TW` `en-US` `ja-JP` `ko-KR` `de-DE` `fr-FF` `it-IT` `pt-PT` `ru-RU` `ar-AR`
 
 ## 提交前检查清单
 

@@ -1,14 +1,11 @@
 <!--
-Thank you for your contribution to Chaterm!
+Thank you for your contribution to Teleterm!
 Please make sure you already discussed the feature or bugfix you are proposing in an issue with the maintainers.
-Please understand that if you have not gotten confirmation from the maintainers, your pull request may be closed or ignored without further review due to limited bandwidth.
 
-See https://github.com/chaterm/Chaterm/blob/main/CONTRIBUTING.md for more.
+See CONTRIBUTING.md for more.
 -->
 
 ## Related Issue
-
-<!-- Please link to the issue here. -->
 
 Resolves #(issue_number)
 

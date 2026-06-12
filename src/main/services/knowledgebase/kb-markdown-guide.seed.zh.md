@@ -1,6 +1,6 @@
 # Markdown 语法指南
 
-Chaterm 知识库内置编辑器基于 Monaco（与 VSCode 同源），天然支持 Markdown 语法高亮与预览渲染。本文档列出了主要的 Markdown 语法及用法。
+Teleterm 知识库内置编辑器基于 Monaco（与 VSCode 同源），天然支持 Markdown 语法高亮与预览渲染。本文档列出了主要的 Markdown 语法及用法。
 
 ## 标题
 

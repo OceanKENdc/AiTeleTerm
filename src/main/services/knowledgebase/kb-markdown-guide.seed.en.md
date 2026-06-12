@@ -1,6 +1,6 @@
 # Markdown Syntax Guide
 
-The Chaterm Knowledge Base built-in editor is based on Monaco (same core as VSCode) and natively supports Markdown syntax highlighting and preview rendering. This document lists the main Markdown syntax and usage.
+The Teleterm Knowledge Base built-in editor is based on Monaco (same core as VSCode) and natively supports Markdown syntax highlighting and preview rendering. This document lists the main Markdown syntax and usage.
 
 ## Headings
 

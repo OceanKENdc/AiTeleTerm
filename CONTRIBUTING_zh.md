@@ -1,6 +1,6 @@
-# Chaterm 贡献指南
+# Teleterm 贡献指南
 
-我们非常欢迎您的贡献！本指南将帮助您了解如何有效地为 Chaterm 项目做出贡献。
+我们非常欢迎您的贡献！本指南将帮助您了解如何有效地为 Teleterm 项目做出贡献。
 
 ## 贡献方式
 
@@ -28,8 +28,8 @@
 
    ```bash
    # 在 GitHub 上 Fork 仓库，然后克隆您的 Fork
-   git clone https://github.com/YOUR_USERNAME/Chaterm.git
-   cd Chaterm
+   git clone https://github.com/YOUR_USERNAME/Teleterm.git
+   cd Teleterm
    ```
 
 2. 安装必要的开发工具:
@@ -70,7 +70,7 @@
 ## 项目结构
 
 ```
-Chaterm/
+Teleterm/
 ├── src/
 │   ├── main/          # Electron 主进程
 │   ├── preload/       # 预加载脚本
@@ -127,4 +127,4 @@ test: 添加单元测试
 
 ## 许可证
 
-通过为 Chaterm 做出贡献，您同意您的贡献将按照与项目相同的条款进行许可。
+通过为 Teleterm 做出贡献，您同意您的贡献将按照与项目相同的条款进行许可。
