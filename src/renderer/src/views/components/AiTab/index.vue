@@ -71,24 +71,7 @@
             />
           </div>
           <template v-if="!hasAvailableModels">
-            <!-- [Teleterm customization] Hide login prompt in guest mode -->
-            <div v-if="!isSkippedLogin" class="ai-login-prompt">
-              <p>{{ $t('user.noAvailableModelMessage') }}</p>
-              <p class="ai-prompt-description">
-                {{ $t('user.noAvailableModelDescriptionLoggedIn') }}
-              </p>
-              <div class="ai-prompt-buttons">
-                <a-button
-                  type="primary"
-                  class="configure-model-button"
-                  data-onboarding-id="ai-model-settings-button"
-                  @click="goToModelSettings"
-                >
-                  {{ $t('user.configureModel') }}
-                </a-button>
-              </div>
-            </div>
-            <div v-else class="ai-login-prompt">
+            <div class="ai-login-prompt">
               <p>{{ $t('user.noAvailableModelMessage') }}</p>
               <p class="ai-prompt-description">
                 {{ $t('user.configureModel') }}
@@ -972,8 +955,6 @@ const emit = defineEmits<{
 
 const router = useRouter()
 
-const isSkippedLogin = ref(localStorage.getItem('login-skipped') === 'true')
-
 const {
   currentChatId,
   chatTabs,
@@ -1258,10 +1239,6 @@ useEventBusListeners({
   workspace: props.workspace
 })
 
-const goToLogin = () => {
-  router.push('/login')
-}
-
 const goToModelSettings = () => {
   eventBus.emit('openUserTab', 'userConfig')
   setTimeout(() => {
@@ -1288,13 +1265,6 @@ watch(editingTabId, (newId) => {
     })
   }
 })
-
-watch(
-  () => localStorage.getItem('login-skipped'),
-  (newValue) => {
-    isSkippedLogin.value = newValue === 'true'
-  }
-)
 
 // When a streaming response finishes and the last message is awaiting user
 // approval (command / mcp_tool_call), the inline approval buttons mount in

@@ -9,64 +9,6 @@
         :mouse-enter-delay="1"
       >
         <p
-          v-if="i.key === 'files'"
-          class="term_menu"
-          :class="{ active: activeKey === i.key }"
-          @click="files(i.key)"
-        >
-          <img
-            :src="i.icon"
-            alt=""
-          />
-        </p>
-        <p
-          v-else-if="i.key === 'knowledgecenter'"
-          class="term_menu"
-          :class="{ active: activeKey === i.key }"
-          @click="menuClick(i.key)"
-        >
-          <img
-            :src="i.icon"
-            alt=""
-          />
-        </p>
-        <p
-          v-else-if="i.key === 'assets'"
-          class="term_menu"
-          :class="{ active: activeKey === i.key }"
-          data-onboarding-id="assets-entry"
-          @click="menuClick(i.key)"
-        >
-          <img
-            :src="i.icon"
-            alt=""
-          />
-        </p>
-        <p
-          v-else-if="i.key === 'ai'"
-          class="term_menu"
-          :class="{ active: activeKey === i.key }"
-          data-onboarding-id="left-ai-toggle"
-          @click="menuClick(i.key)"
-        >
-          <img
-            :src="i.icon"
-            alt=""
-          />
-        </p>
-        <p
-          v-else-if="i.key === 'snippets'"
-          class="term_menu"
-          :class="{ active: activeKey === i.key }"
-          @click="menuClick(i.key)"
-        >
-          <img
-            :src="i.icon"
-            alt=""
-          />
-        </p>
-        <p
-          v-else
           class="term_menu"
           :class="{ active: activeKey === i.key }"
           @click="menuClick(i.key)"
@@ -106,100 +48,38 @@
 
     <div class="bottom-menu">
       <a-tooltip
-        v-for="i in menuTabsData.slice(-2).filter(item => item.key !== 'user')"
-        :key="i.key"
-        :title="$t(i.nameKey)"
+        :title="$t('common.setting')"
         :mouse-enter-delay="1"
       >
-        <!-- [Teleterm customization] Hide user menu — filtered out above -->
-        <div v-if="i.key === 'setting'">
-          <p
-            class="setting_menu"
-            :class="{ active: activeKey === i.key }"
-            data-onboarding-id="setting-entry"
-            @click="userConfig"
-          >
-            <img
-              :src="i.icon"
-              alt=""
-            />
-          </p>
-        </div>
-        <div v-else>
-          <p
-            class="setting_menu"
-            :class="{ active: activeKey === i.key }"
-            @click="menuClick(i.key)"
-          >
-            <img
-              :src="i.icon"
-              alt=""
-            />
-          </p>
-        </div>
+        <p
+          class="setting_menu"
+          :class="{ active: activeKey === 'setting' }"
+          data-onboarding-id="setting-entry"
+          @click="userConfig"
+        >
+          <img
+            :src="settingIcon"
+            alt=""
+          />
+        </p>
       </a-tooltip>
-    </div>
-
-    <!-- [Teleterm customization] Hide user popup menu -->
-    <div
-      v-if="false && showUserMenu"
-      class="user-menu"
-    >
-      <div
-        v-if="isSkippedLogin"
-        class="menu-item"
-        @click="goToLogin"
-      >
-        <LoginOutlined class="menu-item-icon" />
-        <span>{{ $t('common.login') }}</span>
-      </div>
-      <div
-        v-if="!isSkippedLogin && !isEnterpriseDeploy"
-        class="menu-item"
-        @click="openAccountCenter"
-      >
-        <DashboardOutlined class="menu-item-icon" />
-        <span>{{ $t('common.accountCenter') }}</span>
-      </div>
-      <div
-        v-if="!isSkippedLogin"
-        class="menu-item"
-        @click="userInfo"
-      >
-        <UserOutlined class="menu-item-icon" />
-        <span>{{ $t('common.userInfo') }}</span>
-      </div>
-      <div
-        v-if="!isSkippedLogin"
-        class="menu-item"
-        @click="logout"
-      >
-        <LogoutOutlined class="menu-item-icon" />
-        <span>{{ $t('common.logout') }}</span>
-      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { removeToken } from '@/utils/permission'
 const emit = defineEmits(['toggle-menu', 'open-user-tab'])
 import { menuTabsData } from './constants/data'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { userLogOut, getUser } from '@/api/user/user'
+import { getUser } from '@/api/user/user'
 import { userInfoStore } from '@/store/index'
 import { pinia } from '@/main'
 import { setUserInfo } from '@/utils/permission'
 import eventBus from '@/utils/eventBus'
-import { shortcutService } from '@/services/shortcutService'
-import { dataSyncService } from '@/services/dataSyncService'
-import { chatSyncService } from '@/services/chatSyncService'
 import { convertFileLocalResourceSrc } from '@/utils/convertFileLocalResourceSrc'
-import { getAccountCenterUrl } from '@/utils/edition'
-import { isEnterpriseDeployEnabled } from '@/views/components/AiTab/composables/useModelConfiguration'
-import { captureButtonClick } from '@/utils/telemetry'
-import { DashboardOutlined, LoginOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons-vue'
+
+const settingIcon = new URL('@/assets/menu/setting.svg', import.meta.url).href
 
 const logger = createRendererLogger('leftTab')
 let storageEventHandler: ((e: StorageEvent) => void) | null = null
@@ -209,30 +89,16 @@ const kbSearchPolicyEnabled =
   String(import.meta.env.RENDERER_KB_SEARCH_ENABLED || '')
     .trim()
     .toLowerCase() !== 'false'
-const visibleMainMenuTabs = computed(() => menuTabsData.slice(0, -2).filter((tab) => kbSearchPolicyEnabled || tab.key !== 'knowledgecenter'))
+const visibleMainMenuTabs = computed(() =>
+  menuTabsData
+    .slice(0, -2)
+    .filter((tab) => (kbSearchPolicyEnabled || tab.key !== 'knowledgecenter') && tab.key !== 'user')
+)
 
-/** file:// URLs cannot be used in img src in the renderer; map via custom protocol (see main process). */
 const pluginViewIconSrc = (icon: string) => convertFileLocalResourceSrc(icon)
 const userStore = userInfoStore(pinia)
 const activeKey = ref('workspace')
-const showUserMenu = ref<boolean>(false)
-const isSkippedLogin = ref<boolean>(localStorage.getItem('login-skipped') === 'true')
-const showUserAvatar = computed(() => !isSkippedLogin.value && !!userStore.userInfo.avatar)
-const isEnterpriseDeploy = isEnterpriseDeployEnabled()
-const isVipUser = computed(() => {
-  if (isSkippedLogin.value) return false
-  const info: any = userStore.userInfo
-  const sub = info?.subscription?.toLowerCase?.()
-  if (sub !== 'pro' && sub !== 'ultra') return false
-  const expiresAt = info?.subscriptionExpiresAt || info?.expires
-  return !!expiresAt && new Date() < new Date(expiresAt)
-})
 const router = useRouter()
-
-const goToLogin = () => {
-  showUserMenu.value = false
-  router.push('/login')
-}
 
 const menuClick = (key) => {
   let type = ''
@@ -276,6 +142,7 @@ const pluginMenuClick = (viewId: string) => {
     isPlugin: true
   })
 }
+
 const openAiRight = () => {
   let type = ''
   let beforeActive = ''
@@ -295,72 +162,16 @@ const openAiRight = () => {
     beforeActive
   })
 }
-const userInfo = () => {
-  emit('open-user-tab', 'userInfo')
-  showUserMenu.value = false
-}
-
-const openAccountCenter = async () => {
-  showUserMenu.value = false
-  const token = localStorage.getItem('ctm-token') || ''
-  await captureButtonClick('account_center_menu_clicked', {
-    source: 'left_tab_menu',
-    entryType: 'menu',
-    subscription: userStore.userInfo?.subscription || ''
-  })
-  await window.api.openExternalUrl(getAccountCenterUrl(token))
-}
 
 const userConfig = () => {
   emit('open-user-tab', 'userConfig')
-  showUserMenu.value = false
 }
 
 const files = (key) => {
   emit('open-user-tab', 'files')
-  showUserMenu.value = false
   menuClick(key)
 }
 
-const logout = async () => {
-  const isSkippedLogin = localStorage.getItem('login-skipped') === 'true'
-  try {
-    if (dataSyncService.getInitializationStatus()) {
-      logger.info('Data sync is enabled during logout, stopping')
-      await dataSyncService.disableDataSync()
-      await chatSyncService.disable()
-      dataSyncService.reset()
-      logger.info('Data sync and chat sync have been stopped')
-    }
-  } catch (error) {
-    logger.error('Failed to stop data sync during logout', { error: error })
-  }
-
-  if (isSkippedLogin) {
-    localStorage.removeItem('login-skipped')
-    removeToken()
-    shortcutService.init()
-    router.push('/login')
-    showUserMenu.value = false
-    return
-  }
-
-  userLogOut()
-    .then((res) => {
-      logger.info('Logout response', { data: res })
-      removeToken()
-      shortcutService.init()
-      router.push('/login')
-    })
-    .catch((err) => {
-      logger.error('Logout failed', { error: err })
-      removeToken()
-      shortcutService.init()
-      router.push('/login')
-    })
-
-  showUserMenu.value = false
-}
 const api = (window as any).api
 
 const refreshPluginViews = async () => {
@@ -369,7 +180,6 @@ const refreshPluginViews = async () => {
 }
 
 const refreshUserInfo = async () => {
-  if (isSkippedLogin.value) return
   try {
     const res: any = await getUser({})
     if (res?.data) setUserInfo(res.data)
@@ -395,7 +205,7 @@ onMounted(async () => {
   })
   storageEventHandler = (e: StorageEvent) => {
     if (e.key === 'login-skipped') {
-      isSkippedLogin.value = e.newValue === 'true'
+      // Handle login-skipped state change if needed
     }
   }
   window.addEventListener('storage', storageEventHandler)
@@ -463,72 +273,6 @@ onUnmounted(() => {
     &.active img {
       opacity: 1;
       transform: scale(1.1);
-    }
-
-    &.has-avatar img.user-avatar-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      object-fit: cover;
-      opacity: 1;
-      filter: none;
-    }
-  }
-
-  .user-menu-trigger {
-    position: relative;
-
-    .vip-flag {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #ffd700, #ff8f00);
-      color: #000;
-      font-size: 8px;
-      font-weight: bold;
-      line-height: 1;
-      padding: 1px 3px;
-      border-radius: 4px;
-      letter-spacing: 0.4px;
-      pointer-events: none;
-      z-index: 1;
-    }
-  }
-
-  .user-menu {
-    position: absolute;
-    bottom: 40px;
-    left: 40px;
-    background: var(--bg-color-secondary);
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    min-width: 120px;
-    border: 1px solid var(--border-color);
-
-    .menu-item {
-      padding: 4px 12px;
-      color: var(--text-color);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-
-      .menu-item-icon {
-        font-size: 14px;
-        opacity: 0.85;
-      }
-
-      &:hover {
-        background: var(--hover-bg-color);
-      }
-
-      &:active {
-        background: var(--active-bg-color);
-      }
     }
   }
 }
