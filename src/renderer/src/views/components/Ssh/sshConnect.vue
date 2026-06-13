@@ -54,6 +54,8 @@
             size="small"
             :bordered="false"
             class="encoding-select"
+            :get-popup-container="(trigger) => trigger.parentNode"
+            @dropdown-visible-change="encodingDropdownOpen = $event"
             @change="handleEncodingChange"
           >
             <a-select-option value="utf-8">UTF-8</a-select-option>
@@ -509,12 +511,15 @@ let jumpServerStatusHandler: ReturnType<typeof createJumpServerStatusHandler> | 
 // Floating toolbar state
 const showToolbar = ref(false)
 const currentEncoding = ref('utf-8')
+const encodingDropdownOpen = ref(false)
 let hideToolbarTimer: ReturnType<typeof setTimeout> | null = null
 
 const scheduleHideToolbar = () => {
+  // Do not hide while encoding dropdown or session list is open
+  if (encodingDropdownOpen.value || showSessionList.value) return
   hideToolbarTimer = setTimeout(() => {
+    if (encodingDropdownOpen.value || showSessionList.value) return
     showToolbar.value = false
-    showSessionList.value = false
   }, 500)
 }
 
@@ -2159,7 +2164,7 @@ const startShell = async () => {
     const result = await api.shell({
       id: connectionId.value,
       terminalType: config.terminalType,
-      encoding: config.encoding || 'utf-8',
+      encoding: currentEncoding.value || config.encoding || 'utf-8',
       cols: terminal.value?.cols || 80,
       rows: terminal.value?.rows || 24
     })
@@ -5217,6 +5222,12 @@ const handleKeyInput = (e) => {
 
   if (ev.keyCode === 13 || e.key === '\u0003') {
     if (displaySuggestions.value.length && activeSuggestion.value >= 0) {
+      return
+    }
+
+    // When disconnected, Enter triggers reconnect
+    if (!isConnected.value && !connectInProgress.value) {
+      connectSSH()
       return
     }
 
